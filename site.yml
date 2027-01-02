@@ -24,7 +24,9 @@
         cache_valid_time: 3600
       tags: [always]
 
-  roles: []
+  roles:
+    - role: access_control
+      tags: [access_control, ssh]
 
   post_tasks:
     - name: Display hardening completion summary

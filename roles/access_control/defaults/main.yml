@@ -1,0 +1,17 @@
+---
+hardening_ssh_port: 22
+hardening_ssh_permit_root_login: "no"
+hardening_ssh_password_authentication: "no"
+hardening_ssh_pubkey_authentication: "yes"
+hardening_ssh_max_auth_tries: 4
+hardening_ssh_max_sessions: 10
+hardening_ssh_login_grace_time: 60
+hardening_ssh_client_alive_interval: 300
+hardening_ssh_client_alive_count_max: 2
+hardening_ssh_log_level: "VERBOSE"
+hardening_ssh_allow_users: []
+hardening_ssh_allow_groups: []
+hardening_ssh_require_authorized_key: true
+hardening_default_umask: "027"
+hardening_restrict_su_to_group: true
+hardening_su_allowed_group: "sudo"
