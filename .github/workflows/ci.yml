@@ -1,0 +1,43 @@
+---
+name: CI Validation
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: ShellCheck, YAML Lint, Ansible Syntax & Bats Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install validation tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck yamllint ansible-core bats
+
+      - name: Install Ansible collection requirements
+        run: ansible-galaxy collection install -r requirements.yml
+
+      - name: Bash syntax check
+        run: bash -n harden.sh lib/common.sh modules/*.sh
+
+      - name: ShellCheck static analysis
+        run: shellcheck -x harden.sh lib/common.sh modules/*.sh
+
+      - name: Strict YAML lint
+        run: yamllint --strict -c .yamllint.yml .
+
+      - name: Ansible playbook syntax check
+        run: ansible-playbook -i inventory site.yml --syntax-check
+
+      - name: Run Bats test suite
+        run: bats tests/
