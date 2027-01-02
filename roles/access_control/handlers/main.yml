@@ -1,0 +1,11 @@
+---
+- name: Validate and reload SSH daemon
+  ansible.builtin.command:
+    cmd: /usr/sbin/sshd -t
+  changed_when: false
+  notify: Restart OpenSSH service
+
+- name: Restart OpenSSH service
+  ansible.builtin.service:
+    name: ssh
+    state: reloaded

@@ -1,0 +1,86 @@
+---
+- name: Check for existing authorized SSH keys before disabling password authentication
+  ansible.builtin.find:
+    paths:
+      - /root/.ssh
+      - /home
+    patterns: "authorized_keys"
+    recurse: true
+    depth: 3
+  register: access_control_authorized_key_files
+  when:
+    - hardening_ssh_password_authentication == "no"
+    - hardening_ssh_require_authorized_key | bool
+
+- name: Verify at least one non-empty authorized_keys file exists
+  ansible.builtin.assert:
+    that:
+      - (access_control_authorized_key_files.files | selectattr('size', 'gt', 0) | list | length) > 0
+    fail_msg: >-
+      Refusing to disable SSH PasswordAuthentication: no non-empty authorized_keys file found.
+      Add an SSH public key first or set hardening_ssh_require_authorized_key=false.
+  when:
+    - hardening_ssh_password_authentication == "no"
+    - hardening_ssh_require_authorized_key | bool
+
+- name: Ensure /etc/ssh/sshd_config.d directory exists
+  ansible.builtin.file:
+    path: /etc/ssh/sshd_config.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Ensure /etc/ssh/sshd_config includes drop-in configurations
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^\s*Include\s+/etc/ssh/sshd_config\.d/\*\.conf'
+    line: 'Include /etc/ssh/sshd_config.d/*.conf'
+    insertbefore: BOF
+    backup: true
+  notify: Validate and reload SSH daemon
+
+- name: Enforce strict permissions on /etc/ssh/sshd_config (CIS 5.2.1)
+  ansible.builtin.file:
+    path: /etc/ssh/sshd_config
+    owner: root
+    group: root
+    mode: "0600"
+
+- name: Deploy CIS-hardened SSH daemon drop-in configuration
+  ansible.builtin.template:
+    src: 99-cis-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/99-cis-hardening.conf
+    owner: root
+    group: root
+    mode: "0600"
+    backup: true
+    validate: "/usr/sbin/sshd -t -f %s"
+  notify: Validate and reload SSH daemon
+
+- name: Configure authorized-use login warning banners (CIS 1.7.1-1.7.3)
+  ansible.builtin.template:
+    src: issue.j2
+    dest: "{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - /etc/issue
+    - /etc/issue.net
+
+- name: Enforce restrictive default shell umask (CIS 5.4.4)
+  ansible.builtin.template:
+    src: 99-cis-umask.sh.j2
+    dest: /etc/profile.d/99-cis-umask.sh
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Restrict su command access via pam_wheel.so (CIS 5.3.7)
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/su
+    regexp: '^[#\s]*auth\s+required\s+pam_wheel\.so'
+    line: "auth required pam_wheel.so use_uid group={{ hardening_su_allowed_group }}"
+    backup: true
+  when: hardening_restrict_su_to_group | bool
