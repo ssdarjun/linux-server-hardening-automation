@@ -1,0 +1,5 @@
+// Managed by Ansible (Linux Server Hardening Automation - CIS Benchmark 1.9)
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Download-Upgradeable-Packages "1";
+APT::Periodic::AutocleanInterval "{{ hardening_unattended_autoclean_days }}";
+APT::Periodic::Unattended-Upgrade "1";

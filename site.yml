@@ -31,6 +31,8 @@
       tags: [firewall, ufw]
     - role: intrusion_prevention
       tags: [intrusion_prevention, fail2ban]
+    - role: package_auditing
+      tags: [package_auditing, packages]
 
   post_tasks:
     - name: Display hardening completion summary

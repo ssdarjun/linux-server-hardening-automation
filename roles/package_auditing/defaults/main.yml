@@ -1,0 +1,37 @@
+---
+hardening_unattended_auto_reboot: false
+hardening_unattended_reboot_time: "03:00"
+hardening_unattended_remove_unused_deps: true
+hardening_unattended_remove_unused_kernels: true
+hardening_unattended_mail: ""
+hardening_unattended_autoclean_days: 7
+
+hardening_legacy_packages_remove:
+  - telnet
+  - telnetd
+  - rsh-client
+  - rsh-redone-client
+  - rsh-server
+  - nis
+  - talk
+  - ntalk
+  - tftp
+  - tftpd-hpa
+  - xinetd
+  - inetutils-inetd
+  - openbsd-inetd
+  - vsftpd
+  - prelink
+
+hardening_legacy_services_disable:
+  - avahi-daemon
+  - cups
+  - isc-dhcp-server
+  - slapd
+  - nfs-server
+  - rpcbind
+  - rsync
+  - snmpd
+  - smbd
+  - squid
+  - telnet.socket
