@@ -1,0 +1,15 @@
+---
+hardening_ssh_port: 22
+hardening_fail2ban_ignore_ip:
+  - "127.0.0.1/8"
+  - "::1"
+hardening_fail2ban_bantime: "1h"
+hardening_fail2ban_findtime: "10m"
+hardening_fail2ban_maxretry: 5
+hardening_fail2ban_bantime_increment: true
+hardening_fail2ban_bantime_factor: 2
+hardening_fail2ban_bantime_maxtime: "24h"
+hardening_fail2ban_banaction: "ufw"
+hardening_fail2ban_backend: "systemd"
+hardening_fail2ban_sshd_mode: "aggressive"
+hardening_fail2ban_sshd_maxretry: 3
