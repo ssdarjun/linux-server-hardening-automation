@@ -1,0 +1,18 @@
+# Managed by Ansible (Linux Server Hardening Automation)
+# Manual changes will be overwritten on the next playbook run.
+
+[DEFAULT]
+ignoreip = {{ hardening_fail2ban_ignore_ip | join(' ') }}
+bantime = {{ hardening_fail2ban_bantime }}
+findtime = {{ hardening_fail2ban_findtime }}
+maxretry = {{ hardening_fail2ban_maxretry }}
+
+# Progressive ban escalation for repeat offenders
+bantime.increment = {{ 'true' if (hardening_fail2ban_bantime_increment | bool) else 'false' }}
+bantime.factor = {{ hardening_fail2ban_bantime_factor }}
+bantime.maxtime = {{ hardening_fail2ban_bantime_maxtime }}
+
+# Firewall and log backend integration
+banaction = {{ hardening_fail2ban_banaction }}
+banaction_allports = {{ hardening_fail2ban_banaction }}
+backend = {{ hardening_fail2ban_backend }}
