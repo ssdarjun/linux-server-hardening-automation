@@ -1,0 +1,11 @@
+---
+hardening_ssh_port: 22
+hardening_ufw_enable_ipv6: true
+hardening_ufw_logging_level: "low"
+hardening_ufw_rate_limit_ssh: true
+hardening_ufw_allowed_tcp_ports:
+  - port: "80"
+    comment: "HTTP"
+  - port: "443"
+    comment: "HTTPS"
+hardening_ufw_allowed_udp_ports: []
