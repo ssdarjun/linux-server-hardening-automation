@@ -1,0 +1,15 @@
+# ==============================================================================
+# Linux Server Hardening Automation - Ansible Inventory
+# ==============================================================================
+# Replace the example host entries below with your target production servers.
+# Run with: ansible-playbook -i inventory site.yml --ask-become-pass
+
+[production_servers]
+# web-01.example.com ansible_host=192.0.2.10 ansible_user=ubuntu
+# app-01.example.com ansible_host=192.0.2.11 ansible_user=ubuntu
+
+[local]
+localhost ansible_connection=local
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3

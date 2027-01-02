@@ -1,0 +1,88 @@
+---
+# ==============================================================================
+# Linux Server Hardening Automation - Global Ansible Variables
+# ==============================================================================
+# Defaults align with CIS Ubuntu Linux Server Benchmarks and mirror
+# config/hardening.conf for parity between Bash and Ansible automation.
+
+# --- Access Control (CIS 5.2, 5.3, 1.7) ---
+hardening_ssh_port: 22
+hardening_ssh_permit_root_login: "no"
+hardening_ssh_password_authentication: "no"
+hardening_ssh_pubkey_authentication: "yes"
+hardening_ssh_max_auth_tries: 4
+hardening_ssh_max_sessions: 10
+hardening_ssh_login_grace_time: 60
+hardening_ssh_client_alive_interval: 300
+hardening_ssh_client_alive_count_max: 2
+hardening_ssh_log_level: "VERBOSE"
+hardening_ssh_allow_users: []
+hardening_ssh_allow_groups: []
+hardening_ssh_require_authorized_key: true
+hardening_default_umask: "027"
+hardening_restrict_su_to_group: true
+hardening_su_allowed_group: "sudo"
+
+# --- Firewall Management (UFW - CIS 3.5.1) ---
+hardening_ufw_enable_ipv6: true
+hardening_ufw_logging_level: "low"
+hardening_ufw_rate_limit_ssh: true
+hardening_ufw_allowed_tcp_ports:
+  - port: "80"
+    comment: "HTTP"
+  - port: "443"
+    comment: "HTTPS"
+hardening_ufw_allowed_udp_ports: []
+
+# --- Intrusion Prevention (Fail2ban) ---
+hardening_fail2ban_ignore_ip:
+  - "127.0.0.1/8"
+  - "::1"
+hardening_fail2ban_bantime: "1h"
+hardening_fail2ban_findtime: "10m"
+hardening_fail2ban_maxretry: 5
+hardening_fail2ban_bantime_increment: true
+hardening_fail2ban_bantime_factor: 2
+hardening_fail2ban_bantime_maxtime: "24h"
+hardening_fail2ban_banaction: "ufw"
+hardening_fail2ban_backend: "systemd"
+hardening_fail2ban_sshd_mode: "aggressive"
+hardening_fail2ban_sshd_maxretry: 3
+
+# --- Package Auditing & Unattended Upgrades (CIS 1.9, 2.2, 2.3) ---
+hardening_unattended_auto_reboot: false
+hardening_unattended_reboot_time: "03:00"
+hardening_unattended_remove_unused_deps: true
+hardening_unattended_remove_unused_kernels: true
+hardening_unattended_mail: ""
+hardening_unattended_autoclean_days: 7
+
+hardening_legacy_packages_remove:
+  - telnet
+  - telnetd
+  - rsh-client
+  - rsh-redone-client
+  - rsh-server
+  - nis
+  - talk
+  - ntalk
+  - tftp
+  - tftpd-hpa
+  - xinetd
+  - inetutils-inetd
+  - openbsd-inetd
+  - vsftpd
+  - prelink
+
+hardening_legacy_services_disable:
+  - avahi-daemon
+  - cups
+  - isc-dhcp-server
+  - slapd
+  - nfs-server
+  - rpcbind
+  - rsync
+  - snmpd
+  - smbd
+  - squid
+  - telnet.socket
