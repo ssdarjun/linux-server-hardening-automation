@@ -27,6 +27,8 @@
   roles:
     - role: access_control
       tags: [access_control, ssh]
+    - role: firewall
+      tags: [firewall, ufw]
 
   post_tasks:
     - name: Display hardening completion summary
