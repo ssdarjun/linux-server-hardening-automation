@@ -1,0 +1,20 @@
+# Logs and runtime backups
+*.log
+*.bak
+backups/
+
+# Ansible artifacts
+*.retry
+.ansible/
+
+# Local config overrides (keep committed defaults in config/hardening.conf)
+config/hardening.local.conf
+inventory.local
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

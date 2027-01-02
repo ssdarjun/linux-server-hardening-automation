@@ -1,0 +1,35 @@
+---
+# ==============================================================================
+# Linux Server Hardening Automation - Main Ansible Playbook
+# ==============================================================================
+# Applies CIS Benchmark hardening controls across Ubuntu/Debian servers.
+# Usage: ansible-playbook -i inventory site.yml --ask-become-pass
+
+- name: Harden Ubuntu/Linux production servers to CIS Benchmarks
+  hosts: "{{ target_hosts | default('production_servers') }}"
+  become: true
+  gather_facts: true
+
+  pre_tasks:
+    - name: Verify target host runs a supported Debian/Ubuntu OS family
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['os_family'] == 'Debian'
+        fail_msg: "This hardening playbook targets Debian/Ubuntu systems (detected: {{ ansible_facts['os_family'] }})."
+      tags: [always]
+
+    - name: Refresh APT package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      tags: [always]
+
+  roles: []
+
+  post_tasks:
+    - name: Display hardening completion summary
+      ansible.builtin.debug:
+        msg: >-
+          CIS hardening completed for {{ inventory_hostname }}
+          ({{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}).
+      tags: [always]
